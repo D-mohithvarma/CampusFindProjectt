@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFind Admin Dashboard</title>
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<header class="login-header">
+    <a href="index.html" class="brand">
+        <span class="brand-icon">C</span>
+        CAMPUSFIND ADMIN
+    </a>
+    <button id="logoutButton" class="logout-button">Logout</button>
+</header>
+
+<main class="dashboard">
+
+    <section class="welcome-section">
+        <p class="welcome-label">ADMINISTRATION PANEL</p>
+        <h1>Admin Dashboard</h1>
+        <p id="welcomeText">Welcome, Administrator!</p>
+    </section>
+
+    <div id="message" class="dashboard-message"></div>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <p>Total Reports</p>
+            <h2 id="totalItems">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Lost Items</p>
+            <h2 id="lostItems">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Found Items</p>
+            <h2 id="foundItems">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Active Items</p>
+            <h2 id="activeItems">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Claimed Items</p>
+            <h2 id="claimedItems">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Returned Items</p>
+            <h2 id="returnedItems">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Registered Students</p>
+            <h2 id="totalUsers">0</h2>
+        </div>
+
+    </section>
+
+    <section class="dashboard-panel">
+
+        <div class="section-heading">
+            <h2>Manage Item Reports</h2>
+            <button class="refresh-button" id="refreshItems">Refresh</button>
+        </div>
+
+        <input
+            type="text"
+            id="itemSearch"
+            class="dashboard-search"
+            placeholder="Search item name, category or location..."
+        >
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item Name</th>
+                        <th>Type</th>
+                        <th>Category</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="itemsTable">
+                    <tr>
+                        <td colspan="6">Loading items...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <section class="dashboard-panel">
+
+        <div class="section-heading">
+            <h2>Registered Students</h2>
+            <button class="refresh-button" id="refreshStudents">Refresh</button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Registration Date</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentsTable">
+                    <tr>
+                        <td colspan="3">Loading students...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+<script src="admin.js"></script>
+
+</body>
+</html>

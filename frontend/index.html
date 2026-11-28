@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus Lost & Found Portal</title>
+
+    <meta name="description" content="A campus platform to report and find lost belongings.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="theme.js"></script>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="#" class="brand">
+        <span class="brand-icon">🔎</span>
+        <span>Campus<span class="brand-accent">Find</span></span>
+    </a>
+
+    
+<nav class="liquid-nav">
+    <span class="liquid-indicator"></span>
+
+    <a href="#home" class="nav-link active">Home</a>
+    <a href="#items" class="nav-link">Browse Items</a>
+    <a href="#report" class="nav-link">Report Item</a>
+
+    <a href="login.html" class="nav-link" id="loginNav">Login</a>
+    <a href="register.html" class="nav-link" id="registerNav">Register</a>
+
+    <span id="welcomeUser" style="display:none;"></span>
+    <a href="#" class="nav-link" id="logoutNav" style="display:none;">Logout</a>
+</nav>
+
+    <a href="#report" class="nav-button">Report an Item +</a>
+
+</header>
+
+<main>
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">YOUR CAMPUS COMMUNITY PLATFORM</span>
+
+            <h1>
+                Lost something?<br>
+                <span>Let's find it together.</span>
+            </h1>
+
+            <p>
+                A simple and reliable place for students to report lost
+                belongings and reunite found items with their owners.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="#report" class="primary-button">
+                    Report an Item
+                </a>
+
+                <a href="#items" class="secondary-button">
+                    Browse Items →
+                </a>
+
+            </div>
+
+            <div class="hero-note">
+                ♥ Helping students reconnect with their belongings.
+            </div>
+
+        </div>
+
+        <div class="hero-illustration">
+
+            <div class="illustration-circle">🔍</div>
+
+            <div class="floating-card card-one">
+                🎒 Lost Backpack
+            </div>
+
+            <div class="floating-card card-two">
+                🎧 Found Headphones
+            </div>
+
+            <div class="floating-card card-three">
+                ✨ Reunited!
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="stats">
+
+        <div class="stat">
+            <strong id="totalCount">0</strong>
+            <span>Total Reports</span>
+        </div>
+
+        <div class="stat">
+            <strong id="lostCount">0</strong>
+            <span>Lost Items</span>
+        </div>
+
+        <div class="stat">
+            <strong id="foundCount">0</strong>
+            <span>Found Items</span>
+        </div>
+
+    </section>
+
+    <section class="items-section" id="items">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="eyebrow">CAMPUS COMMUNITY</span>
+
+                <h2>Explore Reported Items</h2>
+
+                <p>
+                    Browse items reported by students on campus.
+                </p>
+
+            </div>
+
+            <a href="#report" class="primary-button">
+                + Report Item
+            </a>
+
+        </div>
+
+        <div class="search-area">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search by item name or location..."
+            >
+
+            <select id="filterType">
+                <option value="All">All Items</option>
+                <option value="Lost">Lost Items</option>
+                <option value="Found">Found Items</option>
+            </select>
+
+            <select id="filterCategory">
+                <option value="All">All Categories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Books">Books</option>
+                <option value="Bags">Bags</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <button
+                type="button"
+                id="searchButton"
+                class="search-button"
+            >
+                Search
+            </button>
+
+        </div>
+
+        <div id="itemsContainer" class="items-grid">
+
+            <p class="loading">
+                Loading reported items...
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="report-section" id="report">
+
+        <div class="report-intro">
+
+            <span class="eyebrow">
+                HELP YOUR CAMPUS COMMUNITY
+            </span>
+
+            <h2>Report a Lost or Found Item</h2>
+
+            <p>
+                Share the details below. Your report will be saved
+                so other students can find it.
+            </p>
+
+            <div class="report-tip">
+                💡 <strong>Tip:</strong> Give a clear description
+                and accurate location to help identify the item.
+            </div>
+
+        </div>
+
+        <form id="reportForm" class="report-form">
+
+            <h3>Item Information</h3>
+
+            <label for="type">Report Type *</label>
+
+            <select id="type" name="type" required>
+                <option value="">Select report type</option>
+                <option value="Lost">I Lost an Item</option>
+                <option value="Found">I Found an Item</option>
+            </select>
+
+            <label for="itemName">Item Name *</label>
+
+            <input
+                id="itemName"
+                name="itemName"
+                type="text"
+                placeholder="Example: College ID Card"
+                required
+                maxlength="100"
+            >
+
+            <label for="category">Category *</label>
+
+            <select id="category" name="category" required>
+                <option value="">Select category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Books">Books</option>
+                <option value="Bags">Bags</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="description">Description *</label>
+
+            <textarea
+                id="description"
+                name="description"
+                rows="4"
+                placeholder="Describe the item, its colour, brand or other identifying details..."
+                required
+                maxlength="1000"
+            ></textarea>
+
+            <div class="form-row">
+
+                <div>
+                    <label for="location">Location *</label>
+
+                    <input
+                        id="location"
+                        name="location"
+                        type="text"
+                        placeholder="Example: Library"
+                        required
+                        maxlength="150"
+                    >
+                </div>
+
+                <div>
+                    <label for="date">Date *</label>
+
+                    <input
+                        id="date"
+                        name="date"
+                        type="date"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <h3 class="student-heading">
+                Student Information
+            </h3>
+
+            <label for="studentName">Student Name *</label>
+
+            <input
+                id="studentName"
+                name="studentName"
+                type="text"
+                placeholder="Enter your name"
+                required
+                maxlength="100"
+            >
+
+            <label for="contactEmail">Contact Email *</label>
+
+            <input
+                id="contactEmail"
+                name="contactEmail"
+                type="email"
+                placeholder="student@example.com"
+                required
+                maxlength="150"
+            >
+
+            <button
+                type="submit"
+                id="submitButton"
+                class="submit-button"
+            >
+                Submit Report →
+            </button>
+
+            <p
+                id="formMessage"
+                class="form-message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+            <small class="privacy-note">
+                Your contact email will be visible in the item listing
+                so other students can contact you.
+            </small>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <a href="#home" class="brand footer-brand">
+        <span>
+            🔎 Campus<span class="brand-accent">Find</span>
+        </span>
+    </a>
+
+    <p>
+        Connecting lost belongings with their owners.
+        Made for our campus community.
+    </p>
+
+    <small>
+        © 2026 Campus Lost & Found Portal
+    </small>
+
+</footer>
+
+<script src="script.js"></script>
+<script src="session.js"></script>
+
+</body>
+</html>
